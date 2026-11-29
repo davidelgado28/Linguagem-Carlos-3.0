@@ -11,7 +11,7 @@ jobs:
     runs-on: ${{ matrix.os }}
     strategy:
       matrix:
-        os: [ubuntu-latest, windows-latest]
+        os: [ubuntu-latest, windows-latest, macos-latest]
 
     steps:
     - name: Checkout repository
@@ -27,11 +27,17 @@ jobs:
         python -m pip install --upgrade pip
         pip install -r requirements.txt
 
+    - name: Run unit tests
+      run: python -m unittest discover -s tests -v
+
     - name: Build Executable with PyInstaller
-      run: pyinstaller --onefile src/transpiler.py --name carlos-compiler
+      run: pyinstaller --onefile src/transpiler.py --name carlos
+
+    - name: Package installer bundle
+      run: python package_installer.py
 
     - name: Upload Artifact
       uses: actions/upload-artifact@v4 
       with:
-        name: carlos-compiler-${{ matrix.os }}
+        name: carlos-installer-${{ matrix.os }}
         path: dist/

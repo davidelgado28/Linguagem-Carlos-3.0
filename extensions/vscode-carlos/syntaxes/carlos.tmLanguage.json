@@ -1,0 +1,121 @@
+{
+  "scopeName": "source.carlos",
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#preprocessor" },
+    { "include": "#strings" },
+    { "include": "#numbers" },
+    { "include": "#types" },
+    { "include": "#control" },
+    { "include": "#constants" },
+    { "include": "#operators" },
+    { "include": "#functions" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.double-slash.carlos",
+          "match": "//.*$"
+        }
+      ]
+    },
+    "preprocessor": {
+      "patterns": [
+        {
+          "name": "keyword.control.directive.carlos",
+          "match": "^\\s*#\\s*(define|ifdef|ifndef|endif)\\b"
+        },
+        {
+          "match": "(^\\s*#\\s*include\\s+)(<[^>]+>)",
+          "captures": {
+            "1": {
+              "name": "keyword.control.directive.carlos"
+            },
+            "2": {
+              "name": "string.quoted.other.lt-gt.include.carlos"
+            }
+          }
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.carlos",
+          "begin": "\"",
+          "end": "\"",
+          "patterns": [
+            {
+              "name": "constant.character.escape.carlos",
+              "match": "\\\\."
+            }
+          ]
+        },
+        {
+          "name": "string.quoted.single.carlos",
+          "begin": "'",
+          "end": "'",
+          "patterns": [
+            {
+              "name": "constant.character.escape.carlos",
+              "match": "\\\\."
+            }
+          ]
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.carlos",
+          "match": "\\b\\d+(?:\\.\\d+)?(?:[eE][+-]?\\d+)?\\b"
+        }
+      ]
+    },
+    "types": {
+      "patterns": [
+        {
+          "name": "storage.type.carlos",
+          "match": "\\b(?:void|int|double|long\\s+long|char|string|bool|auto)\\b"
+        }
+      ]
+    },
+    "control": {
+      "patterns": [
+        {
+          "name": "keyword.control.carlos",
+          "match": "\\b(?:if|else|elif|for|while|do|match|case|return|break|continue)\\b"
+        },
+        {
+          "name": "keyword.control.import.carlos",
+          "match": "\\b(?:using|namespace)\\b"
+        }
+      ]
+    },
+    "constants": {
+      "patterns": [
+        {
+          "name": "constant.language.carlos",
+          "match": "\\b(?:true|false|nullptr)\\b|\\bcase\\s+_\\b"
+        }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        {
+          "name": "keyword.operator.carlos",
+          "match": ">>|<<|\\+\\+|--|==|!=|<=|>=|&&|\\|\\||[=+*/%<>!&|~-]"
+        }
+      ]
+    },
+    "functions": {
+      "patterns": [
+        {
+          "name": "entity.name.function.carlos",
+          "match": "\\b[A-Za-z_][A-Za-z0-9_]*(?=\\s*\\()"
+        }
+      ]
+    }
+  }
+}

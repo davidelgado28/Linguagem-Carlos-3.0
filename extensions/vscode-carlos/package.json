@@ -1,0 +1,35 @@
+{
+  "name": "carlos-language",
+  "displayName": "Carlos Language",
+  "description": "Destaque de sintaxe e configuração de linguagem para arquivos Carlos (.crl).",
+  "version": "0.1.0",
+  "publisher": "carlos-lang",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "carlos",
+        "aliases": [
+          "Carlos",
+          "carlos"
+        ],
+        "extensions": [
+          ".crl"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "carlos",
+        "scopeName": "source.carlos",
+        "path": "./syntaxes/carlos.tmLanguage.json"
+      }
+    ]
+  }
+}
