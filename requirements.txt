@@ -1,1 +1,4 @@
-pyinstaller==6.3.0
+- Python 3.10 ou superior e `pip`, para instalar a partir do código-fonte.
+- PyInstaller, instalado pelas dependências do projeto.
+- Um compilador C++17: `g++` ou `clang++`. No Windows, instale uma distribuição como MinGW-w64 ou LLVM e deixe o compilador no `PATH`.
+- Visual Studio Code (opcional, para realce de sintaxe).
