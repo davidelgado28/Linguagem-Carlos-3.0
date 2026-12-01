@@ -2,6 +2,8 @@
 
 Carlos é uma linguagem compilada de sintaxe inspirada em C++ e Python. Ela mantém tipos estáticos, bibliotecas e estruturas do ecossistema C++, mas remove o ponto e vírgula no fim das instruções. O compilador transpila arquivos `.crl` para C++17 e usa `g++` ou `clang++` para gerar o executável.
 
+---
+
 ## Recursos atuais
 
 - Tipagem estática com `int`, `long long`, `double`, `char`, `string` e `bool`.
@@ -14,48 +16,15 @@ Carlos é uma linguagem compilada de sintaxe inspirada em C++ e Python. Ela mant
 
 Carlos é um transpiler, não uma implementação independente do runtime C++. O código gerado segue as regras do C++: por exemplo, `match` vira `switch`, portanto cada `case` deve terminar com `break` se não quiser continuar para o próximo caso.
 
+---
+
 ## Instalação
-
-### Requisitos
-
-- Python 3.10 ou superior e `pip`, para instalar a partir do código-fonte.
-- PyInstaller, instalado pelas dependências do projeto.
-- Um compilador C++17: `g++` ou `clang++`. No Windows, instale uma distribuição como MinGW-w64 ou LLVM e deixe o compilador no `PATH`.
-- Visual Studio Code (opcional, para realce de sintaxe).
-
-### Instalar a partir do repositório
-
-```sh
-git clone https://github.com/davidelgado28/Linguagem-Carlos-3.0.git
-cd Linguagem-Carlos-3.0
-python -m pip install -r requirements.txt
-python install.py
-```
-
-O instalador constrói um executável Carlos para o sistema atual, instala o binário e `carlinho.h` em um diretório do usuário e copia a extensão para o perfil do VS Code e/ou VS Code Insiders já existente. Reinicie o editor depois da instalação. O instalador não instala Python, um compilador C++ ou o VS Code.
-
-O workflow também publica o executável junto com `install.py`, `carlinho.h` e a extensão em um ZIP por sistema operacional. Extraia o ZIP e execute `python install.py`; nesse formato, o instalador usa o executável incluído e não precisa do PyInstaller nem do código-fonte. Se não existir um perfil do VS Code, instale a extensão copiando `extensions/vscode-carlos` para a pasta de extensões do seu perfil.
-
-O diretório padrão é:
-
-| Sistema | Diretório |
-| --- | --- |
-| Windows | `%LOCALAPPDATA%\Programs\Carlos` |
-| macOS | `~/Library/Application Support/Carlos` |
-| Linux | `~/.local/share/carlos` |
-
-Adicione o subdiretório `bin` desse local ao `PATH` para executar `carlos` de qualquer diretório. Para escolher outro local ou pular a extensão:
-
-```sh
-python install.py --prefix "caminho/para/Carlos"
-python install.py --skip-vscode
-```
-
-Em Windows, use o caminho apropriado, por exemplo `python install.py --prefix "D:\Ferramentas\Carlos"`. A compilação de programas Carlos ainda precisa de `g++` ou `clang++`. Para selecionar um compilador ou passar opções no nome do comando, configure `CXX` ou use `--cxx`.
 
 ### Instalar somente a extensão do VS Code
 
 Se não quiser construir o compilador, copie `extensions/vscode-carlos` para a pasta `extensions` do perfil do VS Code, usando o nome de destino `carlos-lang.carlos-language-0.1.0` (por exemplo, `%USERPROFILE%\.vscode\extensions\carlos-lang.carlos-language-0.1.0` no Windows ou `~/.vscode/extensions/carlos-lang.carlos-language-0.1.0` no Linux/macOS). A extensão associa `.crl` ao modo de linguagem Carlos e inclui a gramática TextMate e a configuração de edição.
+
+---
 
 ## Primeiro programa
 
@@ -96,6 +65,8 @@ python src/transpiler.py ola.crl --output build/ola
 
 O arquivo C++ intermediário (`ola.cpp`) fica ao lado do arquivo de origem; `--output` altera somente o caminho do executável. `CXX` pode conter o comando e opções, por exemplo `CXX="clang++ -stdlib=libc++"`.
 
+---
+
 ## Guia da linguagem
 
 ### Inclusões, tipos e variáveis
@@ -115,6 +86,8 @@ long long universo = 999999999999
 ```
 
 Tipos reconhecidos: `int`, `long long`, `double`, `char`, `string`, `bool` e `void` para funções sem valor de retorno. O cabeçalho rejeita declarações com `float`; `double` é a alternativa.
+
+---
 
 ### Indentação e blocos
 
@@ -216,6 +189,8 @@ unicos.insert(10)
 
 O cabeçalho também inclui `unordered_map` e `unordered_set`.
 
+---
+
 ## Arquitetura do repositório
 
 ```text
@@ -239,6 +214,8 @@ O cabeçalho também inclui `unordered_map` e `unordered_set`.
 ├── requirements.txt                  # dependências de build
 └── .github/workflows/build.yml       # build do instalador em Windows, Linux e macOS
 ```
+
+---
 
 ### Fluxo de compilação
 
